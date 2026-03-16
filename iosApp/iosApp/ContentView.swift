@@ -38,6 +38,9 @@ final class ReproFlowController {
         case .presentSheet:
             let rootView = ReproSheetView()
             let viewController = BaseHostingController(rootView: rootView)
+            if let sheet = viewController.sheetPresentationController {
+                sheet.detents = [.medium()]
+            }
             navigationController.present(viewController, animated: true)
         }
     }
